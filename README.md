@@ -1,48 +1,56 @@
-# Sarfraz Ahmad's portfolio
+# sarfraz-ahmad.github.io
 
-A minimal, responsive academic and professional website for GitHub Pages.
-Built with HTML, CSS, and JavaScript, with local assets and system fonts.
-No dependencies, account setup, or build step are required.
-Includes light/dark themes, mobile navigation, active-section highlighting,
-keyboard focus styles, a skip link, reduced-motion support, and print styling.
+Personal portfolio and academic dossier of Sarfraz Ahmad, published with GitHub Pages.
 
-## Content
+- `/` — homepage: introduction with photo and links, at-a-glance strip, news, research interests, projects, experience, contact
+- `/dossier/` — academic dossier: documents, education, English proficiency, research interests, experience, mentoring, publications
+- `404.html` — custom not-found page
 
-Edit `profile.js` to update your name, biography, degree, institution, dates,
-public email, profile links, projects, and documents.
+## Stack
 
-The supplied facts are BS Computer Science, CGPA 3.37, and seven years of web
-development experience. A CGPA scale, university, study dates, employers,
-publications, and project details have not been invented.
+Plain HTML, CSS and a few lines of JavaScript. No build step and no runtime dependencies.
+Fonts (Inter and Source Serif 4) load from Google Fonts.
 
-Place real documents in `documents/` and add their paths in `profile.js`.
-Until then, the site displays “Not added yet” instead of a broken file link.
-See `documents/README.md` for examples.
-
-## Preview
-
-Open `index.html` directly in a browser. All asset paths are relative, so the
-site works without a local server and also in a GitHub Pages subdirectory.
-
-For a local HTTP preview with Node.js:
-
-```powershell
-node preview-server.cjs
+```
+index.html
+dossier/index.html
+404.html
+assets/css/site.css     styles, light/dark themes, responsive rules
+assets/js/site.js       theme toggle, mobile menu, footer year (progressive enhancement)
+assets/favicon.svg
+assets/img/              profile photo (JPEG, 400 px)
+documents/              public PDFs (CV)
+preview-server.cjs      local preview server (not needed on GitHub Pages)
+tools/check-site.cjs    automated checks (not needed on GitHub Pages)
 ```
 
-Open `http://127.0.0.1:4173`. The server binds only to the local computer,
-serves only the public website files, and is not part of the deployed site.
+## Edit content
 
-## Publish at sarfraz-ahmad.github.io
+Content lives directly in `index.html` and `dossier/index.html`.
 
-1. Open your `sarfraz-ahmad/sarfraz-ahmad.github.io` repository on GitHub.
-2. Replace the demo with `index.html`, `styles.css`, `profile.js`, and `site.js`.
-3. Include `assets/`, `documents/`, and `.nojekyll`.
-4. In Settings → Pages, select “Deploy from a branch”, your publishing branch
-   (usually `main`), and `/ (root)`, then click Save.
-5. Commit the files and allow GitHub Pages to finish publishing.
+- **News:** add a `<li>` with a `<time>` at the top of the `.news` list.
+- **Projects:** each `<article class="project">` has a summary, tags and an expandable Problem / My contribution / Key decision / Outcome block. Publish only facts you can verify; leave out metrics you cannot support.
+- **Screenshots (optional):** add a compressed image (WebP/JPEG, ≤ 150 KB, about 1200 px wide) to `assets/img/work/` and place `<img src="assets/img/work/name.webp" alt="…" width="1200" height="750" loading="lazy">` above the project's `.summary`.
+- **Documents:** the CV is `documents/Sarfraz-Ahmad-CV.pdf`; replace that file to update it. Export it from Word with File → Save As → PDF so its links stay clickable. Do not publish files that show ID numbers (CNIC, registration numbers, IELTS candidate details).
 
-Your live website has not been changed by creating these local files.
+## Preview locally
 
-Official publishing instructions:
-https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+```bash
+node preview-server.cjs        # http://127.0.0.1:4173
+```
+
+## Checks
+
+```bash
+npm i --no-save playwright axe-core && npx playwright install chromium
+node tools/check-site.cjs --shots=.preview/shots
+```
+
+The script serves the site locally and, at 375, 768 and 1440 px in light and dark mode, checks HTTP status, missing assets,
+JavaScript errors, horizontal overflow and font loading. At 1440 px it also checks heading order, image alt text,
+internal links and anchors, the skip link and axe-core WCAG 2.1 AA rules; at 375 px it tests the mobile menu.
+`/dossier` (no trailing slash) and the 404 page are also tested.
+
+## Deploy
+
+GitHub Pages → Settings → Pages → Deploy from a branch → `main` / `(root)`. `.nojekyll` keeps files served as-is.
