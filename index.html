@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script src="assets/js/site.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -215,14 +215,23 @@
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-t">
-      <h2 id="contact-t">Contact</h2>
-      <p class="section-intro">For project work, hiring or academic enquiries, email is the quickest way to reach me.</p>
-      <ul class="contact-list">
-        <li><a href="mailto:dev.sarfrazahmad@gmail.com"><span>Email</span><span>dev.sarfrazahmad@gmail.com</span></a></li>
-        <li><a href="https://www.linkedin.com/in/sarfrazdev/"><span>LinkedIn</span><span>linkedin.com/in/sarfrazdev</span></a></li>
-        <li><a href="https://github.com/sarfraz-ahmad"><span>GitHub</span><span>github.com/sarfraz-ahmad</span></a></li>
-        <li><a href="documents/Sarfraz-Ahmad-CV.pdf"><span>CV</span><span>Download PDF</span></a></li>
-      </ul>
+      <div class="contact">
+        <div class="contact-intro">
+          <h2 id="contact-t">Contact</h2>
+          <p>For WordPress and WooCommerce project work, hiring, or questions about my Fall 2027 graduate applications, email is the quickest way to reach me.</p>
+          <div class="links">
+            <a class="btn primary" href="mailto:dev.sarfrazahmad@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+            <a class="btn soft" href="documents/Sarfraz-Ahmad-CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>Download CV<span class="sr-only"> (PDF)</span></a>
+          </div>
+          <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lahore, Pakistan · PKT (UTC+5)</p>
+        </div>
+        <ul class="contact-cards">
+          <li><a href="mailto:dev.sarfrazahmad@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="label">Email</span><span class="value">dev.sarfrazahmad@gmail.com</span></a></li>
+          <li><a href="https://www.linkedin.com/in/sarfrazdev/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="label">LinkedIn</span><span class="value">linkedin.com/in/sarfrazdev</span></a></li>
+          <li><a href="https://github.com/sarfraz-ahmad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.1 9.3c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.2V21"/></svg><span class="label">GitHub</span><span class="value">github.com/sarfraz-ahmad</span></a></li>
+          <li><a href="dossier/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM6 10.5V16c3.5 2.5 8.5 2.5 12 0v-5.5"/></svg><span class="label">Academic dossier</span><span class="value">Education, documents, interests</span></a></li>
+        </ul>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
